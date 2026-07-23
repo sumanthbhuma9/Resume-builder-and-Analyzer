@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+*{
+  font-family: "Outfit", sans-serif;
+}
+
+@layer base{
+  button{
+    @apply cursor-pointer;
+  }
+  /* Removed blue focus ring - using green to match the design */
+  input:not([type="checkbox"]){
+    @apply outline-none border border-gray-300 rounded-lg focus:ring-1 focus:ring-green-500 focus:border-green-500;
+  }
+  textarea{
+    @apply outline-none border border-gray-300 rounded-lg resize-none focus:ring-1 focus:ring-green-500 focus:border-green-500;
+  }
+}
