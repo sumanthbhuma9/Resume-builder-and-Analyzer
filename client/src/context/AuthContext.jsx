@@ -2,7 +2,20 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const AuthContext = createContext();
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:3000');
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? '' : 'http://localhost:3000');
+
+// Helper for safe JSON response parsing
+const parseJsonResponse = async (response) => {
+    const text = await response.text();
+    try {
+        return JSON.parse(text);
+    } catch (e) {
+        if (!response.ok) {
+            throw new Error(`Server endpoint error (${response.status}). Please ensure backend API URL (VITE_API_BASE_URL) is configured in your environment.`);
+        }
+        return { message: text };
+    }
+};
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
@@ -16,15 +29,13 @@ export const AuthProvider = ({ children }) => {
                     'Authorization': authToken
                 }
             });
-            const data = await response.json();
             if (response.ok) {
+                const data = await parseJsonResponse(response);
                 setUser(data.user);
             } else if (response.status === 401) {
-                // Only logout on invalid/expired token — not on server errors
                 logout();
             }
         } catch (error) {
-            // Network error — server may be temporarily down, keep the user logged in
             console.error('Could not reach server to verify token:', error.message);
         } finally {
             setLoading(false);
@@ -46,7 +57,8 @@ export const AuthProvider = ({ children }) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
         });
-        const data = await response.json();
+
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             throw new Error(data.message || 'Login failed');
         }
@@ -62,7 +74,8 @@ export const AuthProvider = ({ children }) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, password })
         });
-        const data = await response.json();
+
+        const data = await parseJsonResponse(response);
         if (!response.ok) {
             throw new Error(data.message || 'Registration failed');
         }
