@@ -1,0 +1,22 @@
+{
+  "name": "resume-builder-mern",
+  "version": "1.0.0",
+  "description": "Full-stack MERN AI Resume Builder & ATS Analyzer",
+  "type": "module",
+  "scripts": {
+    "postinstall": "npm install --prefix client && npm install --prefix server",
+    "build": "npm --prefix client run build",
+    "start": "node server/server.js",
+    "server": "npm --prefix server start",
+    "dev": "npm --prefix client run dev"
+  },
+  "keywords": [
+    "resume-builder",
+    "ats-analyzer",
+    "mern",
+    "gemini-ai",
+    "nlp"
+  ],
+  "author": "Bhuma Sumanth",
+  "license": "ISC"
+}
