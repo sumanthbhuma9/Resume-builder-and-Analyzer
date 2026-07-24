@@ -1,6 +1,10 @@
 import express from 'express';
 import cors from 'cors';
 import "dotenv/config";
+import dns from 'dns';
+
+// Force IPv4 resolution (Fixes ETIMEDOUT issues on Render with Node 17+)
+dns.setDefaultResultOrder('ipv4first');
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
