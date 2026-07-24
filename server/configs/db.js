@@ -2,6 +2,9 @@ import mongoose from "mongoose";
 
 const connectDB = async () =>{
     try{
+        if (mongoose.connection.readyState >= 1) {
+            return;
+        }
         mongoose.connection.on("connected",()=>{console.log("Database connected successfully")})
         let mongodbURI = process.env.MONGODB_URI;
         const projectName = 'resume-builder';
